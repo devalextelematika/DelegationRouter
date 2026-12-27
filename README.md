@@ -11,7 +11,7 @@ Start with one of **11 built-in profiles**, including Researcher, Code Reviewer 
 You need BB with a configured model provider and a project. Build verified with BB 0.52.0 and SDK 0.6.255.
 
 ```sh
-bb plugin install git:https://github.com/devalextelematika/Delegation-Router.git@v1.0.0
+bb plugin install git:https://github.com/devalextelematika/DelegationRouter.git@v1.0.0
 ```
 
 ## Set up one role

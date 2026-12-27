@@ -11,7 +11,7 @@
 Понадобятся BB, подключённый провайдер моделей и проект. Сборка проверена на BB 0.52.0 и SDK 0.6.255.
 
 ```sh
-bb plugin install git:https://github.com/devalextelematika/Delegation-Router.git@v1.0.0
+bb plugin install git:https://github.com/devalextelematika/DelegationRouter.git@v1.0.0
 ```
 
 Чтобы включить русский интерфейс, откройте **Delegation Router → Settings → Language → Русский**.

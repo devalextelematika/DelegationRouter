@@ -12,7 +12,7 @@ First stable release for BB. Delegate research, code reviews and tests from your
 
 **Known limits.** If BB misses a restart event and cannot list chats, a resumed agent may temporarily exceed the concurrency limit. Token totals can be incomplete for multi-turn runs.
 
-[Install and configure](https://github.com/devalextelematika/Delegation-Router/blob/v1.0.0/README.md)
+[Install and configure](https://github.com/devalextelematika/DelegationRouter/blob/main/README.md)
 
 ## RU
 
@@ -26,4 +26,4 @@ First stable release for BB. Delegate research, code reviews and tests from your
 
 **Известные ограничения.** Если BB пропустит событие о возобновлении работы и не сможет получить список чатов, число исполнителей может временно превысить лимит. При нескольких ходах в одном запуске статистика может учитывать не все токены.
 
-[Установка и настройка](https://github.com/devalextelematika/Delegation-Router/blob/v1.0.0/README.ru.md)
+[Установка и настройка](https://github.com/devalextelematika/DelegationRouter/blob/main/README.ru.md)

@@ -48,7 +48,7 @@
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/devalextelematika/Delegation-Router.git"
+    "url": "git+https://github.com/devalextelematika/DelegationRouter.git"
   },
   "keywords": [
     "subagents",
