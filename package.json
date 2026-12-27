@@ -1,0 +1,59 @@
+{
+  "name": "bb-plugin-delegation-router",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "bb": ">=0.47.1",
+    "bbPluginSdk": ">=0.6.79 <0.7.0"
+  },
+  "bb": {
+    "name": "Delegation Router",
+    "description": "Delegate tasks to specialist agents in BB, choose models by project, and track results in the original chat.",
+    "branding": {
+      "icon": "GitBranch"
+    },
+    "server": "./server.ts",
+    "app": "./app.tsx",
+    "skills": []
+  },
+  "scripts": {
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@visx/axis": "4.0.0",
+    "@visx/group": "4.0.0",
+    "@visx/scale": "4.0.0",
+    "@visx/shape": "4.0.0",
+    "zod": "^4.0.0"
+  },
+  "devDependencies": {
+    "@get-bb/plugin-sdk": "0.6.255",
+    "@testing-library/react": "^16.3.3",
+    "@types/better-sqlite3": "^7.6.12",
+    "@types/node": "^22.0.0",
+    "@types/react": "^19.3.0",
+    "@types/react-dom": "^19.3.0",
+    "better-sqlite3": "12.10.0",
+    "cron-parser": "^5.5.0",
+    "hono": "^4.11.9",
+    "jsdom": "^26.1.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "typescript": "^5.8.0",
+    "vitest": "^3.2.4"
+  },
+  "description": "Delegate tasks to specialist agents in BB, choose models by project, and track results in the original chat.",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/devalextelematika/Delegation-Router.git"
+  },
+  "keywords": [
+    "subagents",
+    "code-review",
+    "testing",
+    "model-routing"
+  ]
+}

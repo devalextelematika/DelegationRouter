@@ -1,0 +1,295 @@
+{
+ "configuration": {
+  "tools": [
+   {
+    "name": "delegate_agent",
+    "description": "Delegate an independent review, large truly parallel parts, or much reading with a short answer; do small or sequential work yourself. Call action list for profiles, their instructions and free slots before writing a task. Task: goal, exact paths to read, boundaries, acceptance check; do not retell the specification. Use run for short tasks, start with the same fields for long ones. On pending, BB delivers the result to this thread by itself: do not poll, sleep or wait; continue independent work or end the turn. Use status with taskId alone only if no completion notice came. Use tasks to recover IDs for previously started tasks, including research. For a truncated text result, use output with taskId and offset 0, then nextOffset until null. Never restart a pending task. No automatic retries or alternative spawn.",
+    "presentation": null,
+    "instructions": null,
+    "alwaysListed": false,
+    "inputSchema": {
+     "$schema": "https://json-schema.org/draft/2020-12/schema",
+     "type": "object",
+     "properties": {
+      "action": {
+       "type": "string",
+       "enum": [
+        "list",
+        "run",
+        "start",
+        "status",
+        "tasks",
+        "output"
+       ]
+      },
+      "cursor": {
+       "type": "string",
+       "minLength": 1,
+       "maxLength": 2048
+      },
+      "taskId": {
+       "type": "string",
+       "minLength": 1,
+       "maxLength": 128
+      },
+      "offset": {
+       "type": "integer",
+       "minimum": 0,
+       "maximum": 999999
+      },
+      "profileId": {
+       "anyOf": [
+        {
+         "type": "string",
+         "pattern": "^[A-Z][A-Z0-9_]{0,63}$"
+        },
+        {
+         "type": "string",
+         "format": "uuid",
+         "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|<id-1>|<id-2>)$"
+        }
+       ]
+      },
+      "task": {
+       "type": "string",
+       "minLength": 1,
+       "maxLength": 8000
+      },
+      "expectedOutput": {
+       "type": "string",
+       "minLength": 1,
+       "maxLength": 1000
+      },
+      "scope": {
+       "type": "string",
+       "minLength": 0,
+       "maxLength": 1000
+      }
+     },
+     "required": [
+      "action"
+     ],
+     "additionalProperties": false
+    }
+   }
+  ],
+  "skills": [],
+  "instructions": "Delegate only when it pays off: an independent review of finished work, large parts that can really run in parallel, or much reading that returns a short answer. Do small, sequential or tightly coupled work yourself, including fixes and documentation for files already in your context. In a small or single-file project delegate only the independent review and write the tests yourself. Keep architecture and final acceptance with the Manager. Check free slots in delegate_agent list before writing a task. Keep the task short: goal, exact paths to read, boundaries, acceptance check. Point to the specification instead of retelling it. Finish the review and its fixes before delegating tests. Do not change code that a Worker is testing, and do not run its files before it reports. Results arrive by themselves: do not poll or wait with commands; without other work, end the turn. Verify only material or doubtful claims; do not repeat the Worker's work. Respect user restrictions and BB permissions. After refusal or failure, do not automatically retry, use another spawn mechanism, or escalate the model."
+ },
+ "tools": [
+  {
+   "name": "delegate_research",
+   "description": "Send one bounded read-only research task to the configured Worker. Provide a self-contained task, expectedOutput and optional scope; use profile RESEARCH. Returns compact findings, references and uncertainties, or a refusal. Follow the supplied Manager policies; no automatic retries. Use delegate_agent for other enabled roles.",
+   "instructions": null,
+   "presentation": null,
+   "inputSchema": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "properties": {
+     "task": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 2000
+     },
+     "expectedOutput": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 1000
+     },
+     "scope": {
+      "type": "string",
+      "maxLength": 1000
+     },
+     "profile": {
+      "type": "string",
+      "enum": [
+       "RESEARCH",
+       "CODING",
+       "EVIDENCE"
+      ]
+     }
+    },
+    "required": [
+     "task",
+     "expectedOutput"
+    ],
+    "additionalProperties": false
+   }
+  },
+  {
+   "name": "delegate_agent",
+   "description": "Delegate an independent review, large truly parallel parts, or much reading with a short answer; do small or sequential work yourself. Call action list for profiles, their instructions and free slots before writing a task. Task: goal, exact paths to read, boundaries, acceptance check; do not retell the specification. Use run for short tasks, start with the same fields for long ones. On pending, BB delivers the result to this thread by itself: do not poll, sleep or wait; continue independent work or end the turn. Use status with taskId alone only if no completion notice came. Use tasks to recover IDs for previously started tasks, including research. For a truncated text result, use output with taskId and offset 0, then nextOffset until null. Never restart a pending task. No automatic retries or alternative spawn.",
+   "instructions": null,
+   "presentation": null,
+   "inputSchema": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "properties": {
+     "action": {
+      "type": "string",
+      "enum": [
+       "list",
+       "run",
+       "start",
+       "status",
+       "tasks",
+       "output"
+      ]
+     },
+     "cursor": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 2048
+     },
+     "taskId": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128
+     },
+     "offset": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 999999
+     },
+     "profileId": {
+      "anyOf": [
+       {
+        "type": "string",
+        "pattern": "^[A-Z][A-Z0-9_]{0,63}$"
+       },
+       {
+        "type": "string",
+        "format": "uuid",
+        "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|<id-1>|<id-2>)$"
+       }
+      ]
+     },
+     "task": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 8000
+     },
+     "expectedOutput": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 1000
+     },
+     "scope": {
+      "type": "string",
+      "minLength": 0,
+      "maxLength": 1000
+     }
+    },
+    "required": [
+     "action"
+    ],
+    "additionalProperties": false
+   }
+  }
+ ],
+ "spawns": [
+  [
+   {
+    "projectId": "project",
+    "parentThreadId": "manager",
+    "environment": {
+     "type": "reuse",
+     "environmentId": "env"
+    },
+    "providerId": "test-provider",
+    "model": "test-model",
+    "reasoningLevel": "low",
+    "executionInputSources": {
+     "providerId": "explicit",
+     "model": "explicit",
+     "reasoningLevel": "explicit",
+     "permissionMode": "explicit"
+    },
+    "permissionMode": "accept-edits",
+    "prompt": "Work in the calling Manager environment. Do not create threads, delegate or launch models. Return a summary under 6000 characters. Put links or paths to available full reports first. Include no secrets. Role instructions are not a technical sandbox and do not override BB or user permissions.\nProfile: <id-3>\nProfile instructions: Review this task; do not delegate.\nProfile output requirements: Concise review\nTask: Review this bounded source\nExpected: Concise result\nScope: bounded to task",
+    "title": "REVIEW <id>",
+    "origin": "plugin",
+    "originPluginId": "delegation-router"
+   }
+  ],
+  [
+   {
+    "projectId": "project",
+    "parentThreadId": "manager",
+    "environment": {
+     "type": "reuse",
+     "environmentId": "env"
+    },
+    "providerId": "test-provider",
+    "model": "test-model",
+    "reasoningLevel": "low",
+    "executionInputSources": {
+     "providerId": "explicit",
+     "model": "explicit",
+     "reasoningLevel": "explicit",
+     "permissionMode": "explicit"
+    },
+    "permissionMode": "accept-edits",
+    "prompt": "Work in the calling Manager environment. Do not create threads, delegate or launch models. Return a summary under 6000 characters. Put links or paths to available full reports first. Include no secrets. Role instructions are not a technical sandbox and do not override BB or user permissions.\nProfile: <id-3>\nProfile instructions: Review this task; do not delegate.\nProfile output requirements: Concise review\nTask: Another bounded task\nExpected: Concise result\nScope: bounded to task",
+    "title": "REVIEW <id>",
+    "origin": "plugin",
+    "originPluginId": "delegation-router"
+   }
+  ]
+ ],
+ "answers": {
+  "list": {
+   "status": "completed",
+   "items": [
+    {
+     "profileId": "<id-3>",
+     "name": "REVIEW",
+     "description": "Review bounded source",
+     "managerInstructions": "",
+     "expectedOutput": "Concise review",
+     "modelReady": true,
+     "readinessCode": null,
+     "slots": {
+      "free": 1,
+      "limit": 1
+     },
+     "descriptionTruncated": false
+    }
+   ],
+   "nextCursor": null,
+   "catalogueRevision": "<hash>",
+   "error": null
+  },
+  "run": {
+   "status": "completed",
+   "profileId": "<id-3>",
+   "workerThreadId": "worker",
+   "model": "test-model",
+   "reasoning": "low",
+   "modelEvidence": "client/turn/requested; no provider/modelFallback event observed; inference model not independently attested",
+   "output": "A useful text result",
+   "error": null,
+   "tokenUsage": null,
+   "truncated": false
+  },
+  "start": {
+   "status": "pending",
+   "taskId": "<id-4>",
+   "workerThreadId": "worker",
+   "profileId": "<id-3>",
+   "next": "BB delivers the result to this thread by itself. Do not poll, sleep or wait with commands. Continue independent work; if there is none, end your turn. Use status only if no completion notice came."
+  },
+  "status": {
+   "status": "completed",
+   "profileId": "<id-3>",
+   "workerThreadId": "worker",
+   "model": "test-model",
+   "reasoning": "low",
+   "modelEvidence": "client/turn/requested; no provider/modelFallback event observed; inference model not independently attested",
+   "output": "A useful text result",
+   "error": null,
+   "tokenUsage": null,
+   "truncated": false
+  }
+ }
+}
